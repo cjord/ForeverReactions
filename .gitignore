@@ -1,0 +1,5 @@
+dist/
+local-notes/
+*.zip
+*.log
+.DS_Store

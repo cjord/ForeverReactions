@@ -16,4 +16,3 @@ Double-click **Install.bat**, then restart WoW Forever (first install or manifes
 
 ## Development
 See [Plan](docs/Plan.md) and [Local testing](docs/Local-Test.md). Execute the PowerShell installer test with scripts/test.ps1 and the pure logic checks with lua scripts/test-reactions.lua (Lua 5.1). No required third-party addons.
-
