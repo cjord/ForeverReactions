@@ -31,3 +31,6 @@ Make small social interactions visible without consuming chat space or disruptin
 
 ## Decisions to revisit
 Should clicks send actual native emotes as an optional mode? Should only group members' chat be observed? What emoji style, animation intensity, default favorites and screen placement feel right? Alpha uses group broadcasts and passive local observation instead of public chat spam.
+
+## Beta 1 follow-up
+See [Beta 1](Beta1.md) for the implemented illustrated atlas, nine additional reactions, immediate drag, top offset, opacity and burst controls. The original Alpha 1 plan above is retained for history.

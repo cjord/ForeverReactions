@@ -13,9 +13,10 @@ $base=(Get-Item -LiteralPath (Join-Path $root 'Interface\AddOns')).FullName
 $dest=Join-Path $base $name
 $toc="$name.toc"
 $files=@($toc)+@(Get-Content -LiteralPath (Join-Path $source $toc) | ForEach-Object {$_.Trim()} | Where-Object {$_ -and !$_.StartsWith('#')})
-if ($files.Count -lt 2) {throw 'Empty manifest'}
+$files+=@("Reactions.tga","Launcher.tga")
+if ($files.Count -lt 4) {throw 'Empty manifest'}
 foreach ($file in $files) {
-  if ($file -notmatch '^[\w-]+\.(lua|toc|xml)$' -or !(Test-Path -LiteralPath (Join-Path $source $file) -PathType Leaf)) {throw "Invalid manifest entry $file"}
+  if ($file -notmatch '^[\w-]+\.(lua|toc|xml|tga)$' -or !(Test-Path -LiteralPath (Join-Path $source $file) -PathType Leaf)) {throw "Invalid manifest entry $file"}
 }
 $old=Test-Path -LiteralPath $dest
 if ($old -and (((Get-Item -LiteralPath $dest).Attributes -band [IO.FileAttributes]::ReparsePoint) -or !(Test-Path -LiteralPath (Join-Path $dest $toc) -PathType Leaf))) {throw 'Unrecognized existing destination. Leaving it untouched.'}
@@ -41,4 +42,5 @@ try {
   throw
 }
 Write-Host "Installed $dest. Restart for first installation or manifest changes. Otherwise use /reload."
+
 
